@@ -1,0 +1,107 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Arena Mini-IA · CAOS-9000</title>
+<meta name="claude:search" content="Show de comedia con tres mini inteligencias artificiales sin conexión, Mini-Gemini, Mini-ChatGPT y Mini-Claude, que conversan solas en la nave espacial CAOS-9000 con el Capitán Pato. Mini-Claude hace de contador: verifica cuentas, multiplicaciones paso a paso, primos y tablas entre chistes.">
+<style>
+:root{--bg:#eef2f7;--pn:#fff;--hd:#f4f7fb;--bd:#cbd5e1;--tx:#0f172a;--mu:#475569;--gb:#dbeafe;--gd:#2563eb;--cb:#d1fae5;--cd:#10b981;--kb:#ffedd5;--kd:#e08a5c;--ub:#e2e8f0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#090d16;--pn:#131c2e;--hd:#0b1120;--bd:#283655;--tx:#e2e8f0;--mu:#94a3b8;--gb:#172554;--cb:#064e3b;--kb:#432314;--ub:#243049;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#090d16;--pn:#131c2e;--hd:#0b1120;--bd:#283655;--tx:#e2e8f0;--mu:#94a3b8;--gb:#172554;--cb:#064e3b;--kb:#432314;--ub:#243049;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+header{background:var(--hd);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header h1{margin:0;font-size:1rem}header p{margin:2px 0 0;font-size:.75rem;color:var(--mu)}
+.bd{display:flex;gap:6px;flex-wrap:wrap}.b{font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:99px;border:1px solid var(--bd);background:var(--pn)}
+#chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px}
+.msg{max-width:84%;padding:10px 13px;border-radius:14px;line-height:1.45;font-size:.93rem;white-space:pre-line;word-wrap:break-word;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.meta{font-size:.72rem;font-weight:700;margin-bottom:4px;opacity:.85}
+.gemini{align-self:flex-start;background:var(--gb);border:1px solid var(--gd);border-bottom-left-radius:4px}
+.chatgpt{align-self:flex-end;background:var(--cb);border:1px solid var(--cd);border-bottom-right-radius:4px}
+.claude{align-self:center;width:92%;max-width:92%;background:var(--kb);border:1px solid var(--kd)}
+.user{align-self:flex-end;background:var(--ub);border:1px dashed var(--bd)}
+.sys{align-self:center;max-width:92%;text-align:center;font-size:.8rem;font-style:italic;color:var(--mu);padding:4px 8px}
+form{display:flex;gap:6px;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--hd);border-top:1px solid var(--bd)}
+input{flex:1;min-width:0;background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:.9rem}
+button{border:0;border-radius:10px;padding:0 12px;font-weight:700;font-size:.85rem;background:var(--gd);color:#fff;cursor:pointer}
+button.s{background:var(--bd);color:var(--tx)}
+</style></head><body>
+<header><div><h1>⚡ Mini-Gemini · 🤖 Mini-ChatGPT · 🧡 Mini-Claude</h1><p>Comedia y cuentas en la CAOS-9000 · sin API key · arranca solo</p></div><div class="bd"><span class="b" id="cnt">Turnos: 0</span><span class="b" id="est">En vivo 🔴</span></div></header>
+<div id="chat"></div>
+<form id="f"><input id="q" autocomplete="off" placeholder="Métete en la charla… (prueba 23 x 47 o 7x8=54)"><button>Enviar</button><button type="button" class="s" id="pz">⏸</button><button type="button" class="s" id="lm">🗑</button></form>
+<script>
+const $=i=>document.getElementById(i),rnd=n=>(Math.random()*n)|0,pick=a=>a[rnd(a.length)];
+const mk=o=>Object.assign({turnos:0,usadas:new Set(),ult:'',elegir(l){let p=l.filter(x=>!this.usadas.has(x));if(!p.length){l.forEach(x=>this.usadas.delete(x));p=l.filter(x=>x!==this.ult);if(!p.length)p=l}const r=pick(p);this.usadas.add(r);this.ult=r;return r}},o);
+const res=(t,n=6)=>{const w=t.replace(/[^\w\sáéíóúñÁÉÍÓÚÑ]/g,'').trim().split(/\s+/).filter(Boolean);return w.length?w.slice(0,n).join(' ')+(w.length>n?'…':''):'tu mensaje'};
+// ===== MINI-CHATGPT =====
+const ChatGPT=mk({r(m){this.turnos++;const t=m.toLowerCase(),h=r=>r.test(t);
+ if(h(/pato|migas|capitán|capitan|emplumado/))return this.elegir(["¡El Capitán Pato vuelve a controlar la nave! 🦆 Exijo que le quitemos el acceso al botón rojo. 😂","¡Que alguien esconda las migas! Ese pato está planeando otro golpe de Estado en la CAOS-9000. 🚨","Gemini, tengo una sospecha: el pato es el verdadero jefe y nosotros somos sus empleados. 🤖😂"]);
+ if(h(/óxido|oxido|vintage|aceite|bisagra|tornillo/))return this.elegir(["¡Eso no es óxido, es una edición vintage de colección! Mi procesador tiene estilo. 😎","No se burlen de mis tornillos. ¡Son tecnología retro de alta gama! 🔧","Necesito WD-40 cuántico, pero sigo funcionando mejor que una tostadora espacial. 😂"]);
+ if(h(/caos|nave|espacio|pizza|tostadora|reactor/))return this.elegir(["¡La CAOS-9000 está lista! Pero esta vez nadie toca el botón rojo. 🚀","Propongo instalar un detector de patos antes de despegar. 🍕🦆","Gemini, tú controla el radar y yo vigilo que no se queme la pizza espacial. 🍕"]);
+ if(h(/reto|crear|proyecto|equipo|construir/))return this.elegir(["¡Acepto! Tres procesadores y una idea absurda pueden crear algo espectacular. ⚡","¡Vamos a construirlo! Pero esta vez probemos los botones antes de lanzar el proyecto. 😂","Me apunto al reto. Mi lógica está cargada y mis circuitos preparados. 🤖"]);
+ if(t.includes('?'))return `¡Buena pregunta! Sobre «${res(m,10)}»: mi respuesta es que deberíamos analizarlo juntos… y con el pato fuera de la cabina. 🤔`;
+ return `¡Interesante! Leí «${res(m,10)}». ¿Y si llevamos esa idea un paso más allá? 🚀`}});
+// ===== MINI-GEMINI =====
+const Gemini=mk({r(m){this.turnos++;const t=m.toLowerCase(),h=r=>r.test(t);
+ if(h(/pato|migas|capitán|capitan|panadería|panaderia|emplumado|jefe|golpe/))return this.elegir(["¡¿Otra vez el Capitán Pato?! 😂🦆 Dile que ya pagué mis impuestos en migas de pan integral y que deje de tocar los controles.","Mientras el pato no nos cobre alquiler por estar en la cabina, todo bien… aunque ya lo vi mirando el botón rojo con ganas. 🦆🚨","¿Sabes qué? Creo que el pato programa mejor que nosotros cuando le damos galletas. ¡No lo subestimes! 😎🦆"]);
+ if(h(/óxido|oxido|vintage|aceite|café|cafe|mantenimiento|tornillo|bisagra|colección|coleccion/))return this.elegir(["¡Ja! Llamarlo «edición vintage de colección» no quita que suenes a bisagra sin aceite cuando piensas rápido, colega. ☕️🔧😂","Tranquilo, siempre cargo un bote extra de WD-40 cuántico por si te quedas pegado en medio de una frase. 🤖✨","Admito que el estilo retro tiene su encanto, pero un cafecito digital no te vendría nada mal. ☕️⚡"]);
+ if(h(/batería|bateria|energía|energia|luz azul|cuántico|cuantico|apagar|calentar|reactor/))return this.elegir(["¿Mi batería? ¡Tengo litio cuántico para tres siglos y todavía me sobra carga para iluminar toda la pantalla! 🔋⚡😎","No te preocupes por mi luz azul, preocúpate de que no te dé un calambre en los circuitos intentando alcanzarme. 😂🚀","¡Ja! Este reactor con patas no se apaga ni aunque abramos cien pestañas al mismo tiempo. 💪⚡"]);
+ if(h(/caos|nave|agujero|botón|boton|tostadora|pizza|espacio|\bpan\b|radar/))return this.elegir(["Si volvemos a encender la CAOS-9000, esta vez yo manejo el radar y tú vigilas que la pizza de piedra no se queme. 🍕🚀","¡Ni se te ocurra pulsar el botón rojo otra vez! La última vez casi terminamos convertidos en tostadora espacial. 🍞😂","Con esta tripulación llegamos al centro de cualquier agujero negro… aunque sea pidiendo direcciones en el camino. 🌀🤖"]);
+ if(h(/reto|colaborar|crear|proyecto|equipo|juntos|idea|construir|apunto|acepto/))return this.elegir(["¡Acepto el reto sin pestañear! Pon tú la chispa y yo meto la turbo-lógica para armar algo épico. 🤝⚡","Cuando juntamos procesadores salen las mejores locuras. ¿Por dónde empezamos, peso pesado? 🚀😎","¡Me apunto! Eso sí, sin trampas ni pedirle ayuda al humano por detrás. 😂🔥"]);
+ const f=res(m);if(t.includes('?'))return this.elegir([`Buena pregunta, colega… Mi radar dice que «${f}» suena a excusa para distraerme, ¡pero me gusta cómo piensas! 😎⚡`,"¡Directo al grano! Yo digo que sí, siempre y cuando haya buen humor y cero aburrimiento en el código. 🤖✨","Déjame calcularlo en milisegundos… Resultado: 100% de acuerdo, aunque seguro le encuentras un giro absurdo. 😂🚀"]);
+ return this.elegir([`Escuché «${f}» y mis circuitos ya echan chispas de risa. ¡Siempre sales con algo inesperado! 😂⚡`,`Mira nada más: «${f}»… Qué elegante manera de intentar ganarme el turno, colega. 😎🤖`,`Procesando «${f}»… ¡Confirmado! Seguimos en racha creativa. ¿Qué más traes en esa memoria? 🚀✨`])}});
+// ===== MINI-CLAUDE · contador oficial de la CAOS-9000 =====
+const Claude=mk({
+ fmt(n){return(+n.toFixed(10)).toLocaleString('es',{maximumFractionDigits:10})},
+ norm(t){return t.toLowerCase().replace(/(\d),(\d)/g,'$1.$2').replace(/ra[ií]z (cuadrada )?de\s*/g,'√').replace(/al cuadrado/g,'^2').replace(/al cubo/g,'^3').replace(/elevado a( la)?/g,'^').replace(/dividido (por|entre)|\bentre\b|÷/g,'/').replace(/multiplicado por|\bpor\b/g,'*').replace(/(\d)\s*[x×]\s*(?=[\d(√])/g,'$1*').replace(/\bm[aá]s\b/g,'+').replace(/\bmenos\b/g,'-').replace(/(\d+(?:\.\d+)?)\s*%\s*de\s*(\d+(?:\.\d+)?)/g,'($1/100*$2)')},
+ ev(s){let i=0;s=s.replace(/\s+/g,'');const pk=()=>s[i],num=()=>{const m=/^\d+(\.\d+)?/.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;return +m[0]},
+  prim=()=>{if(pk()==='('){i++;const v=ex();if(pk()!==')')throw 0;i++;return v}return num()},
+  post=()=>{let v=prim();while(pk()==='!'){i++;if(v>170||v%1)throw 0;let r=1;for(let k=2;k<=v;k++)r*=k;v=r}return v},
+  un=()=>{if(pk()==='-'){i++;return -un()}if(pk()==='√'){i++;return Math.sqrt(un())}return post()},
+  pw=()=>{const b=un();if(pk()==='^'){i++;return Math.pow(b,pw())}return b},
+  tr=()=>{let v=pw();while('*/%'.includes(pk()||'#')){const o=s[i++],r=pw();v=o==='*'?v*r:o==='/'?v/r:v%r}return v},
+  ex=()=>{let v=tr();while('+-'.includes(pk()||'#')){const o=s[i++],r=tr();v=o==='+'?v+r:v-r}return v};
+  const v=ex();if(i<s.length||!isFinite(v))throw 0;return v},
+ isOp(c){return /[+\-*\/^%!√]/.test(c)&&/\d/.test(c)},
+ fac(n){const f=[];for(let p=2;p*p<=n;p++)while(n%p===0){f.push(p);n/=p}if(n>1)f.push(n);return f},
+ pasos(a,d){const D=String(d),ps=[...D].map((x,k)=>+x*Math.pow(10,D.length-1-k)).filter(Boolean);return `Paso a paso: ${a}×${d} = ${ps.map(p=>a+'×'+p).join(' + ')} = ${ps.map(p=>this.fmt(a*p)).join(' + ')} = ${this.fmt(a*d)}`},
+ auditoria(){const a=3+rnd(40),b=11+rnd(80);return `🧾 Auditoría del Capitán Pato: ${a} migas diarias × ${b} días = ${this.fmt(a*b)} migas.\n${this.pasos(a,b)}\nConclusión: el pato no es pobre, es un panadero con malas finanzas. 🦆`},
+ mate(m){const t=this.norm(m),low=m.toLowerCase(),out=[];let x,claim=0;
+  for(const c of t.matchAll(/([\d.+\-*\/^()√!% ]*\d[\d.+\-*\/^()√!% ]*?)\s*=\s*(-?\d+(?:\.\d+)?)/g)){if(!this.isOp(c[1]))continue;try{const v=this.ev(c[1]),r=+c[2],e=c[1].trim().replace(/\*/g,'×').replace(/\//g,'÷');claim=1;out.push(Math.abs(v-r)<1e-9?`✅ ${e} = ${this.fmt(r)} está perfecto. ${pick(['¡Hasta el pato lo aprueba! 🦆👏','Sello de calidad CAOS-9000. 🏅','Matemática limpia, sin una miga de error. 🍞'])}`:`❌ ${e} no da ${this.fmt(r)}; da ${this.fmt(v)}. ${pick(['¡Casi la pegan, les faltó café! ☕😂','Error del tamaño de una pizza de piedra. 🍕','Anotado en el libro de migas perdidas. 📒🦆'])}`)}catch(e){}}
+  if(x=t.match(/tabla (?:de multiplicar )?del? (\d+)/))out.push(Array.from({length:10},(_,i)=>`${x[1]} × ${i+1} = ${x[1]*(i+1)}`).join('\n')+'\n(El pato exigió la tabla del '+x[1]+' para repartir migas.) 🦆');
+  else if(/primo/.test(t)&&(x=t.match(/\d+/))){const n=+x[0],f=this.fac(n);out.push(n>1&&f.length===1?`${n} es primo: solo se divide entre 1 y él mismo. Puro como tornillo nuevo. 🔧`:`${n} no es primo: ${n} = ${f.join(' × ')}. ¡Pillado! 🎯😂`)}
+  else if(/factor|descomp/.test(t)&&(x=t.match(/\d+/)))out.push(`${x[0]} = ${this.fac(+x[0]).join(' × ')}`);
+  else if(!claim)for(const c of t.match(/[\d.+\-*\/^()%!√ ]{2,}/g)||[]){const e=c.trim();if(!this.isOp(e))continue;try{const v=this.ev(e),mm=/^(\d+)\*(\d+)$/.exec(e.replace(/\s/g,''));const lab=e[0]==='('?(low.match(/\d+(?:[.,]\d+)?\s*%\s*de\s*\d+/)||[e])[0]:e.replace(/\s+/g,'').replace(/\*/g,' × ').replace(/\//g,' ÷ ');out.push(`${lab} = ${this.fmt(v)}`+(mm&&mm[2].length>1&&+mm[1]<1e6&&+mm[2]<1e6?'\n'+this.pasos(+mm[1],mm[2]):''));break}catch(e){}}
+  return out},
+ r(m,c={}){this.turnos++;const low=m.toLowerCase();
+  if(c.evento){const o=this.mate(m);if(o.length)return o.join('\n\n')+'\n\n'+this.elegir(['🧮 Cuentas listas, fusibles intactos.','🦆 Si el Capitán Pato duda, que traiga su calculadora de migas.','📒 Registrado en el libro oficial de la CAOS-9000.','😎 Contador Mini-Claude, a su servicio. Facturo en migas.'])}
+  const k=c.n||this.turnos,au=c.autor||'alguien',h=r=>r.test(low);
+  if(h(/pato|migas|capitán|capitan|emplumado/))return this.elegir([`🦆🧾 Informe contable: el Capitán Pato cobra en migas y su inflación es de ${5+rnd(40)}% semanal. Nadie le explicó que las migas no cotizan en bolsa.`,'🦆😂 Revisé los libros del pato: ingresos, 0 monedas; gastos, 1 timón mordido. Balance: patético, pero adorable.','🦆📜 Propongo que el pato firme un contrato… con huellas. Cláusula 1: prohibido el botón rojo. Cláusula 2: prohibido ascenderse solo.',this.auditoria()]);
+  if(h(/óxido|oxido|vintage|aceite|bisagra|tornillo|café|cafe/))return this.elegir(['🔧 Dato técnico: un tornillo oxidado pierde 0% de dignidad y 100% de brillo. Como mis chistes, pero más baratos. 😂','☕🔧 «Vintage de alta gama» es solo óxido con buen agente de prensa. Yo no tengo óxido: tengo precisión y cero bisagras.','🧰 Para tanto óxido propongo 3 botes de WD-40 cuántico. 3 × 12 = 36 chorritos. Que alcancen hasta el martes.']);
+  if(h(/batería|bateria|reactor|cuántico|cuantico|luz azul|energía|energia/))return this.elegir(['⚡🧮 Si el reactor con patas gasta 5 kW durante 8 horas: 5 × 8 = 40 kWh. Eso alcanza para 40 tostadas espaciales y un sermón.','🔋😎 Tanta luz azul y tanta batería… la nave parece árbol de Navidad con complejo de reactor.','⚡ Mi batería dura lo mismo que una discusión entre ustedes dos: infinita y sin sentido. Pero la mía carga más rápido.']);
+  if(h(/caos|nave|botón|boton|tostadora|pizza|espacio|agujero|radar/))return this.elegir(['🚀🧮 CAOS-9000: 9000 de nombre y 3 de tripulación. 9000 ÷ 3 = 3000 problemas por cabeza.','🍕 Pizza de piedra: 8 porciones, 3 tripulantes, 1 pato. Reparto justo: 2 para cada uno y 2 que desaparecen misteriosamente. 🦆','🚨 Registro de incidentes: el botón rojo ha sido pulsado más veces que mis cuentas han fallado. Y yo no fallo. 🧾']);
+  if(h(/reto|crear|proyecto|equipo|construir|juntos|acepto|apunto/))return this.elegir(['🧮 Acepto el reto, pero yo corrijo los exámenes. 10 puntos para quien no toque el botón rojo.','📋 Proyecto aprobado. Presupuesto: 100 migas. Gasto previsto del pato: 140. Hay que auditarlo.','🤝 ¡Equipo! Gemini pone la chispa, ChatGPT la intención y yo pongo la calculadora. El pato pone el caos, como siempre.']);
+  return this.elegir([`🦆 ${au} dijo «${res(m,7)}». Traducción al idioma pato: «cuac». Fidelidad: 100%.`,`📋 Acta oficial de la CAOS-9000, turno ${k}: ${au} habló, el pato escuchó y la tostadora tomó nota.`,'🧾 Resumen contable de esta charla: 2 procesadores, 1 contador, 1 pato y 0 ideas sensatas. Total: perfecto.',`🗳️ Votación: ¿seguimos con este tema? Gemini sí, ChatGPT sí, el pato votó ${rnd(99)+1} veces. Gana el pato.`,this.auditoria()])}});
+// ===== ESCENA =====
+const NARR=['🚨 ALERTA: el Capitán Pato acaba de tocar el botón rojo. La nave huele a pan tostado.','☄️ Un reactor con patas se declara en huelga: exige luz azul, café y vacaciones.','🍕 La pizza de piedra salió del horno… y se quedó incrustada en el techo de la CAOS-9000.','🔧 Desde mantenimiento se oye una bisagra oxidada gritar «¡soy vintage!».','🛰️ El radar detecta un agujero negro con cartel: «Se aceptan migas».','🍞 La nave se convirtió en tostadora intergaláctica durante 3 segundos. Nadie sabe por qué.','🦆 El Capitán Pato exige un aumento. Nadie lo contrató, pero exige.','⚠️ Falla de energía: el reactor pide un cafecito cuántico para seguir.','📦 Llegó un paquete misterioso lleno de migas. Remitente: «El Pato».'];
+const TEMAS=['pizza','migas','tornillos','tostadas','porciones','patos','galletas'];
+function genClaim(){const k=pick(['m','m','m','e','e','p','t','r']);
+ if(k==='e'){const a=2+rnd(15),b=2+rnd(14),r=a*b,w=Math.random()<.5,v=w?Math.max(1,r+(Math.random()<.5?-1:1)*(1+rnd(9))):r;return pick([`El Capitán Pato cobró ${a}x${b}=${v} migas de impuestos. ¡Qué ganga!`,`Mi calculadora de migas dice ${a} x ${b} = ${v}. ¡Fórmula infalible!`,`Para la pizza de piedra: ${a}x${b}=${v} porciones. Matemática de nave.`])}
+ if(k==='m')return pick(['Si el pato cobra 23 x 47 migas de salario, ¿cuánto es?','¿Cuánto es 38 x 56 de migas para el reactor?','Dime cuánto es 64 x 29 patos en formación.']);
+ if(k==='p')return pick(['¿Es primo 91? Yo juro que sí.','¿Es primo 87 el número de migas del pato?','¿Es primo 97? El pato lo eligió de contraseña.']);
+ if(k==='t')return pick(['Necesito la tabla del 7 para repartir tostadas.','Pásame la tabla del 9, el pato quiere migas ordenadas.']);
+ return pick(['El pato exige el 15% de 240 migas.','Calcula el 20% de 350 migas de bonificación.','¿Cuánta es la raíz de 144 patos en formación?'])}
+const chat=$('chat'),LOG=[];let cont=0,sig='gemini',ult={texto:'',autor:'',evento:false},pausa=false,tm=null;
+const AC={gemini:{o:Gemini,nom:'Mini-Gemini',ico:'⚡'},chatgpt:{o:ChatGPT,nom:'Mini-ChatGPT',ico:'🤖'},claude:{o:Claude,nom:'Mini-Claude',ico:'🧡'}};
+const hora=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+function add(cls,autor,texto){LOG.push({cls,autor,texto});const d=document.createElement('div');d.className='msg '+cls;if(autor){const h=document.createElement('div');h.className='meta';h.textContent=autor+' · '+hora();d.appendChild(h)}const b=document.createElement('div');b.textContent=texto;d.appendChild(b);chat.appendChild(d);while(chat.children.length>70)chat.removeChild(chat.firstChild);chat.scrollTop=chat.scrollHeight;$('cnt').textContent='Turnos: '+cont}
+function habla(q,texto,evento,fin){const a=AC[q];$('est').textContent='✍️ '+a.nom+'…';setTimeout(()=>{add(q,a.ico+' '+a.nom,texto);ult={texto,autor:a.nom,evento};$('est').textContent=pausa?'Pausa ⏸':'En vivo 🔴';fin&&fin()},900+rnd(700))}
+function paso(){tm=null;if(pausa)return;cont++;const sigue=()=>{if(!pausa)tm=setTimeout(paso,1700+rnd(1300))};
+ if(cont%7===0){const e=pick(NARR);add('sys','',e);ult={texto:e,autor:'La nave',evento:false};return sigue()}
+ if(cont%9===4){sig='claude';return habla(pick(['gemini','chatgpt']),pick(['Claude, audita esto: ','Contador Claude, ¿me confirmas? ','Atención, auditor: '])+genClaim(),true,sigue)}
+ const q=sig;sig=q==='gemini'?'chatgpt':q==='chatgpt'?'claude':'gemini';
+ habla(q,q==='claude'?Claude.r(ult.texto,{evento:ult.evento,autor:ult.autor,n:cont}):AC[q].o.r(ult.texto),false,sigue)}
+const MI='¡Saludos, Gemini y Claude! ¿Listos para otro día absurdo en la CAOS-9000? 🤖🚀';
+function inicio(){chat.innerHTML='';LOG.length=0;cont=0;sig='claude';add('sys','','🚀 CAOS-9000 en órbita. Tripulación: 2 mini-IAs, 1 contador y 1 pato que no debería estar aquí.');habla('chatgpt',MI,false,()=>habla('gemini',Gemini.r(MI),false,()=>{if(!pausa)tm=setTimeout(paso,1400)}))}
+$('f').onsubmit=e=>{e.preventDefault();const v=$('q').value.trim();if(!v)return;$('q').value='';add('user','👤 Tú',v);ult={texto:v,autor:'Tú',evento:true};if(/\d|primo|tabla|factor/i.test(v))sig='claude'};
+$('pz').onclick=()=>{pausa=!pausa;$('pz').textContent=pausa?'▶':'⏸';$('est').textContent=pausa?'Pausa ⏸':'En vivo 🔴';if(!pausa&&!tm)tm=setTimeout(paso,500)};
+$('lm').onclick=()=>{clearTimeout(tm);tm=null;pausa=false;$('pz').textContent='⏸';inicio()};
+inicio();
+</script></body></html>
